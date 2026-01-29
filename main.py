@@ -1,5 +1,34 @@
 "Program Manajemen Kontak"
 
+def melihat_kontak():
+    # melihat semua kontak
+    if kontak:
+        for num, item in enumerate(kontak, start=1):
+            print(f'{num}. {item["Nama"]} ({item["HP"]}, {item["email"]})')
+    else:
+        print("Kontak masih kosong!")
+        return 1
+
+def menambah_kontak():
+    # Menambahkan kontak
+    nama = input("Masukkan nama kontak yang baru: ")
+    HP = input("Masukan nomor hp kontak yang baru: ")
+    email = input("Masukkan email kontak yang baru: ")
+    kontak_baru = {'Nama': nama, 'HP': HP, 'email': email}
+    kontak.append(kontak_baru)
+    print("Kontak baru berhasil ditambahkan!")
+
+def menghapus_kontak():
+    # Menghapus kontak
+    if melihat_kontak() == 1:
+        return
+    else:
+        i_hapus = int(input("Masukan nomor kontak yang akan dihapus: "))
+        del kontak[i_hapus - 1]
+        print("Kontak yang dimaksud sudah dihapus")
+
+
+
 Kontak1 = {'Nama' : "Auriel", 'HP': '081913259', 'email' : 'auriel@pyhton.com'}
 Kontak2 = {'Nama' : "Ardy", 'HP': '081245423', 'email' : 'ardy@pyhton.com'}
 kontak = [Kontak1, Kontak2]
@@ -15,33 +44,14 @@ while True:
     pilihan = input("Masukan pilihan menu kontak (1,2,3, atau 4): ")
 
     if pilihan == '1':
-        # melihat semua kontak
-        if kontak:
-            for num, item in enumerate(kontak, start=1):
-                print(f'\n{num}. {item["Nama"]} ({item["HP"]}, {item["email"]})')
-        else:
-            print("Kontak masih kosong!")
+        melihat_kontak()
+
     elif pilihan== '2':
-        # Menambahkan kontak
-        nama = input("Masukkan nama kontak yang baru: ")
-        HP = input("Masukan nomor hp kontak yang baru: ")
-        email = input("Masukkan email kontak yang baru: ")
-        kontak_baru = {'Nama' : nama, 'HP' : HP, 'email' : email}
-        kontak.append(kontak_baru)
-        print("Kontak baru berhasil ditambahkan!")
+        menambah_kontak()
 
     elif pilihan == '3':
-        # Menghapus kontak
-        if kontak:
-            for num, item in enumerate(kontak, start=1):
-                print(f'\n{num}. {item["Nama"]} ({item["HP"]}, {item["email"]})')
-        else:
-            print("Kontak masih kosong!")
-            continue
+        menghapus_kontak()
 
-        i_hapus = int(input("Masukan nomor kontak yang akan dihapus: "))
-        del kontak[i_hapus-1]
-        print("Kontak yang dimaksud sudah dihapus")
     elif pilihan == '4':
         # Keluar dari kontak
         break
